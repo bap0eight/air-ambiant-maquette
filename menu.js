@@ -77,7 +77,7 @@
   }
 
   // 4. Ouvert ou fermé, à l'heure de Paris
-  const H = { 2: [10, 19], 3: [10, 19], 4: [11, 21], 5: [10, 20], 6: [10, 20] };
+  const H = { 2: [10, 19], 3: [10, 19], 4: [11, 21], 5: [10, 20], 6: [10, 19] };
   const paques = a => { const b = a % 19, c = a / 100 | 0, d = a % 100, e = (19 * b + c - (c >> 2) - ((c - (c + 8) / 25 | 0) + 1) / 3 | 0) + 15, h = e % 30, l = (32 + 2 * (c % 4) + 2 * (d >> 2) - h - d % 4) % 7, m = (b + 11 * h + 22 * l) / 451 | 0, n = h + l - 7 * m + 114; return Date.UTC(a, (n / 31 | 0) - 1, n % 31 + 1); };
   const ferie = d => { const a = d.getUTCFullYear(), md = d.toISOString().slice(5, 10), p = Math.round((d - paques(a)) / 864e5); return ['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'].includes(md) || [1, 39, 50].includes(p); };
   const etat = (quand = new Date()) => {
@@ -197,9 +197,9 @@
     const memoire = c => { try { return localStorage.getItem(c) || ''; } catch { return ''; } }, seuil = offre ? +offre.dataset.seuil : +memoire('offre') || 0;
     // Le cadeau se choisit parmi les formats voyage de offre.json
     const voyages = (offre ? offre.dataset.choix : memoire('voyages')).split(';').filter(Boolean).map(c => { const [n, t, c2, i] = c.split('|'); return { n: n + ', ' + x[t], c: c2, i }; }), cadeau = () => voyages.find(v => v.i === memoire('cadeau'));
-    if (offre || location.pathname.endsWith('produits.html')) try { localStorage.setItem('offre', seuil); localStorage.setItem('voyages', offre ? offre.dataset.choix : ''); } catch {}
+    if (offre || /produits(\.html|\/)$/.test(location.pathname)) try { localStorage.setItem('offre', seuil); localStorage.setItem('voyages', offre ? offre.dataset.choix : ''); } catch {}
     const f = (t, txt, o) => Object.assign(document.createElement(t), txt == null ? {} : { textContent: txt }, o), prix = v => LG === 'en' ? '€' + v.toFixed(2) : v.toFixed(2).replace('.', ',') + NB + '€', nb = () => Object.values(P).reduce((s, a) => s + a.q, 0);
-    const fiche = b => { const li = b.closest('li'), fig = b.closest('figure'), n = /^oi-/.test(b.dataset.id) ? 'OI' : $('h4', li).textContent, v = fig ? $('figcaption', fig).textContent : /k-(m|remark|algues)/.test(b.dataset.id) ? x.ma : x.sh; return { n: n + ', ' + v.toLowerCase(), c: $('.px span', b.parentNode).textContent, p: +b.dataset.p, i: $(fig ? 'img' : 'img.b', fig || li).getAttribute('src').replace(/^\.\.\//, '') }; };
+    const fiche = b => { const li = b.closest('li'), fig = b.closest('figure'), n = /^oi-/.test(b.dataset.id) ? 'OI' : $('h4', li).textContent, v = fig ? $('figcaption', fig).textContent : /k-(m|remark|algues)/.test(b.dataset.id) ? x.ma : x.sh; return { n: n + ', ' + v.toLowerCase(), c: $('.px span', b.parentNode).textContent, p: +b.dataset.p, i: $(fig ? 'img' : 'img.b', fig || li).getAttribute('src').replace(/^(\.\.)?\//, '') }; };
     $$('.ajout').forEach(b => { if (P[b.dataset.id]) Object.assign(P[b.dataset.id], fiche(b)); });
     const garde = () => { try { localStorage.setItem('panier', JSON.stringify(P)); } catch {} const n = nb(); $('b', sac).textContent = n || ''; sac.hidden = !n && !$('.ajout'); sac.setAttribute('aria-label', x.t + (n ? ' (' + n + ')' : '')); };
     let d;
@@ -212,7 +212,7 @@
       if (!d) { d = f('dialog', null, { className: 'panier' }); document.body.append(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
       d.setAttribute('aria-label', x.t); const n = nb(), corps = f('div', null, { className: 'panier__c' }), fer = f('button', x.fer, { type: 'button', className: 'ferme lien', onclick: () => d.close() });
       const tete = f('div', null, { className: 'panier__h' }); tete.append(f('h2', pret && n ? x.pret : x.t), fer);
-      if (!n) { const a = f('a', x.voir, { className: 'lien', href: 'produits.html#davines', onclick: () => d.close() }); corps.append(f('p', x.vide), a); }
+      if (!n) { const a = f('a', x.voir, { className: 'lien', href: (document.documentElement.dataset.produits || 'produits.html') + '#davines', onclick: () => d.close() }); corps.append(f('p', x.vide), a); }
       else if (pret) {
         const txt = x.bjr + '\n\n' + [...lignesP(), ...(seuil && n >= seuil ? ['1 x ' + x.cad + ', ' + (cadeau() ? cadeau().n + ' (' + cadeau().c + ')' : x.libre.toLowerCase()) + ' : ' + x.off] : [])].join('\n') + '\n\n' + x.tot + ' : ' + total() + '\n' + x.jour + ' : ' + saisi.jour + '\n' + court(x.nom) + ' : ' + saisi.nom + '\n' + court(x.tel) + ' : ' + saisi.tel + '\n';
         const su = encodeURIComponent(x.obj + ', ' + saisi.nom), bo = encodeURIComponent(txt), g = f('a', null, { className: 'bouton', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + ADR + '&su=' + su + '&body=' + bo, target: '_blank', rel: 'noopener' }), mel = 'mailto:' + ADR + '?subject=' + su + '&body=' + bo; g.append(f('span', x.b[0])); if (matchMedia('(hover:none)').matches) { g.href = mel; g.removeAttribute('target'); g.firstChild.textContent = x.obj; }
