@@ -670,3 +670,7 @@ details.plus{border:0}.plus>summary{display:inline-flex;align-items:center;min-h
 .cherche .cherche__qui{color:var(--sur);font-size:1.125rem;line-height:1.4;font-weight:500}.cherche__qui span{display:block;text-wrap:balance}
 @media(min-width:48rem){.cherche .cherche__qui{margin:.1rem 0 .7rem}}
 @media(max-width:47.99rem){.cherche .cherche__qui{font-size:1.0625rem}}
+
+/* v88 : ce qui est compris (shampoing, soin Davines) se lit avec le prix, avant les choix */
+.cherche .cherche__ou strong{color:var(--sur);font-weight:600}.cherche .cherche__ou.inclus strong{display:block;font-size:1.1875rem;line-height:1.35;text-wrap:balance}
+@media(max-width:47.99rem){.cherche .cherche__ou.inclus{order:-1;grid-row:5;margin-top:1.1rem;margin-bottom:0}.cherche .cherche__ou.inclus strong{font-size:1.125rem}}

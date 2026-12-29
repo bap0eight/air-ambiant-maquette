@@ -117,7 +117,7 @@
       expose(vu); const i = D.i[n.id]; d.classList.toggle('mot', !!i.x); if (i.x) { cancelAnimationFrame(course); affiche = 0; prix.textContent = i.x; } else compte(i.p, i.d && i.k ? 2 : i.d);
       dur.textContent = i.x ? i.m : i.a ? L.appl(i.m) : i.m ? L.comptez(i.m) : L.selon;
       qui.replaceChildren(...(i.q || []).map(t => Object.assign(document.createElement('span'), { textContent: t.replace(/Marie-Jo/g, 'Marie\u2060-\u2060Jo') }))); qui.hidden = !i.q;
-      textes(i); ou.textContent = i.x ? i.n : i.f || (i.l ? '' : L.tel); ou.hidden = !ou.textContent;
+      textes(i); gras(ou, i.x ? i.n : i.f || (i.l ? '' : L.tel)); ou.hidden = !ou.textContent; ou.classList.toggle('inclus', !!i.g);
       bt.firstChild.textContent = i.l ? L.res : L.app; bt.href = i.l ? pla + (i.l === 1 ? '' : '?serviceId=' + i.l) : 'tel:+33145228494';
       try { sessionStorage.setItem(D.v || 'choix3', JSON.stringify([D.c.indexOf(s), choix])); } catch {}
     };
