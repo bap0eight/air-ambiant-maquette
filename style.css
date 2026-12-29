@@ -659,3 +659,8 @@ details.plus{border:0}.plus>summary{display:inline-flex;align-items:center;min-h
 @media(max-width:47.99rem){.ouv h1{font-size:min(1.875rem,7.3vw)}}
 /* v74 : « Découvrir le salon » seul sur sa ligne, aligné avec le texte */
 .presente p .lien{display:block;width:fit-content;margin:.4rem 0 0}
+/* v79 : neuf prestations, trois lignes de trois : les coupes, les couleurs, puis brushing, soins et lissage */
+.glaces .court{display:none}
+@media(max-width:63.99rem){.glaces .entier{display:none}.glaces .court{display:inline}}
+@media(max-width:47.99rem){.cherche .glaces{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .9rem}.cherche .glaces button:nth-child(3){grid-column:auto}.cherche .glaces button{font-size:1.0625rem;display:flex;align-items:flex-end}.cherche .glaces .nom{line-height:1.2}
+.cherche .glaces button:nth-child(-n+3) .nom{white-space:normal;width:min-content}[lang=es] .cherche .glaces button:nth-child(-n+3) .nom{width:auto;max-width:5em}}
