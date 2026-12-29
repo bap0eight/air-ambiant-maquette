@@ -638,8 +638,8 @@ details.plus{border:0}.plus>summary{display:inline-flex;align-items:center;min-h
 .tarif th{padding-right:1rem}.tarif small{display:block;font-size:.88em;color:var(--doux)}.tarif a{text-decoration-thickness:1px;text-underline-offset:.22em}
 .service .deuxcol>img{width:100%;height:auto;max-height:38rem;aspect-ratio:4/5;object-fit:cover;object-position:var(--p,50% 40%)}.service .apres{margin-top:1.4rem}.bande>.questions{padding-bottom:0}
 .legal .cadre{max-width:52rem}.legal h2{margin:2.2rem 0 .5rem;font-size:1.45rem}.legal h2:first-child{margin-top:0}.legal p{margin:0 0 .7rem}.legal mark{background:#f6e39a;padding:0 .25em}
-.fin__s{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem;list-style:none;margin:2.25rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--trait2)}
-@media(max-width:47.99rem){.service .deuxcol>img{aspect-ratio:4/3;max-height:none}.fin__s{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:1.25rem}.tarif td{padding-left:.75rem!important}.legal h2{font-size:1.25rem}}
+
+@media(max-width:47.99rem){.service .deuxcol>img{aspect-ratio:4/3;max-height:none}.tarif td{padding-left:.75rem!important}.legal h2{font-size:1.25rem}}
 @media(min-width:48rem){.tete:has(~.service){column-gap:3rem}.tete:has(~.service) h1{white-space:normal;text-wrap:balance}}
 
 /* v67 : barre et menus plus petits, note Planity dans l'ouverture, le salon avant les prix */
