@@ -105,11 +105,11 @@
     const colle = t => t.replace(/(\d) %/g, '$1\u00a0%').replace(/Marie-Jo/g, 'Marie\u2060-\u2060Jo');
     const gras = (e, t) => { e.replaceChildren(...colle(t).split('*').map((x, k) => k % 2 ? Object.assign(document.createElement('strong'), { textContent: x }) : x)); return e; }; // *mot* = en gras
     const textes = i => { const pl = $('.plus', b), c = $('.cles', b); c.textContent = i.c || ''; c.hidden = !i.c; gras($('.desc', b), i.e); $$('.desc.suivi', b).forEach(x => x.remove()); $('.desc', b).after(...(i.e2 || []).map(t => gras(Object.assign(document.createElement('p'), { className: 'desc suivi' }), t))); pl.hidden = !i.l2.length; $('div', pl).replaceChildren(...i.l2.map(t => Object.assign(document.createElement('p'), { textContent: colle(t) }))); };
-    const dessine = foyer => {
+    const dessine = (foyer, neuf) => {
       etapes.replaceChildren(); let n = s, k = 0, vu = s;
       while (!n.id) {
         const f = document.createElement('fieldset'), l = document.createElement('legend'), z = document.createElement('div'), niv = k; l.textContent = n.q; f.append(l, z);
-        choix[k] = Math.min(choix[k] || 0, n.o.length - 1);
+        choix[k] = Math.min(choix[k] || 0, n.o.length - 1); if ((neuf || foyer && foyer[0] < k) && /^Marie-Jo/.test(n.o[0].t)) choix[k] = 0; // une autre longueur : on repart de Marie-Jo
         n.o.forEach((o, i) => { const lb = document.createElement('label'), r = document.createElement('input'); r.type = 'radio'; r.name = 'etape' + niv; r.checked = i === choix[niv]; r.onchange = () => { choix[niv] = i; dessine([niv, i]); }; lb.append(r, o.t.replace('Marie-Jo', 'Marie\u2060-\u2060Jo')); z.append(lb); });
         etapes.append(f); n = n.o[choix[k]]; if (n.ph) vu = n; k++;
       }
@@ -124,7 +124,7 @@
     const prend = (k, clic, avant) => {
       s = D.c[k]; ks = k; choix = memo[k] = avant || memo[k] || []; glaces.forEach((g, i) => { g.setAttribute('aria-checked', i === k); g.tabIndex = i === k ? 0 : -1; });
 
-      $('.cherche__c h3', b).textContent = colle(s.long || s.t); $('.plus', b).open = false; dessine();
+      $('.cherche__c h3', b).textContent = colle(s.long || s.t); $('.plus', b).open = false; dessine(null, !avant);
       if (clic) { const r = glaces[k].parentElement; if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: glaces[k].offsetLeft - r.clientWidth / 2 + glaces[k].offsetWidth / 2, behavior: 'smooth' }); }
     };
     glaces.forEach((g, k) => { g.onclick = () => prend(k, 1); g.onkeydown = e => { const p = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (p) { e.preventDefault(); const n = (k + p + glaces.length) % glaces.length; prend(n, 1); glaces[n].focus(); } }; });

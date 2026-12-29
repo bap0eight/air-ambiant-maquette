@@ -21,7 +21,7 @@ iframe{flex:1;min-height:0;width:100%;border:1px solid #b9b2a9;background:#fff}
 <script>
 var cadres = [].slice.call(document.querySelectorAll('iframe')), jeton = Date.now();
 // Ouvre les deux sites sur la prestation. Après, « mi-longs » est déjà choisi, comme sur l'image.
-var CHOIX = { brushing: ['br-long-soin', 'br-mi-talya'], coloration: ['co-racines', 'ra-mi-talya'] };
+var CHOIX = { brushing: ['br-long-soin', 'br-long-soin'], coloration: ['co-racines', 'co-racines'] };
 function ouvre(p) { cadres.forEach(function (c, i) { c.contentWindow.location.replace(c.dataset.u + '?v=' + jeton++ + '#' + CHOIX[p][i]); }); }
 cadres.forEach(function (c) { c.addEventListener('load', function () { try { var w = c.contentWindow, m = w.document.querySelector('.cherche__p'); if (m) [120, 600].forEach(function (t) { setTimeout(function () { w.scrollTo({ top: m.getBoundingClientRect().top + w.scrollY - 72, behavior: 'instant' }); }, t); }); c.contentDocument.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && /^http/.test(a.href) && a.host !== location.host) a.target = '_blank'; }, true); } catch (e) {} }); });
 document.addEventListener('change', function (e) { if (e.target.name === 'v') document.body.dataset.v = e.target.value; else if (e.target.name === 'p') ouvre(e.target.value); });
