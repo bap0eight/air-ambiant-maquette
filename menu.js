@@ -94,7 +94,7 @@
 
   // 5. Votre prix : un miroir, une ou deux questions, un prix
   $$('.cherche').forEach(b => {
-    const D = JSON.parse($('script', b).textContent), glaces = $$('.glaces button', b), etapes = $('.etapes', b), boite = $('.cherche__i', b), d = $('.cherche__d', b), bt = $('.bouton', d), pla = bt.href, [prix, dur, ou] = $$('p', d);
+    const D = JSON.parse($('script', b).textContent), glaces = $$('.glaces button', b), etapes = $('.etapes', b), boite = $('.cherche__i', b), d = $('.cherche__d', b), bt = $('.bouton', d), pla = bt.href, [prix, dur, qui, ou] = $$('p', d);
     let s, ks, choix = [], affiche = 0, course;
     const memo = [], photos = {}, photo = c => { if (!photos[c.ph]) { const im = photos[c.ph] = new Image(); im.alt = ''; im.src = R + 'img/' + c.ph + '.webp'; im.style.setProperty('--p', c.cad); } return photos[c.ph]; };
     // Un choix peut avoir sa propre photo, sinon c'est celle de la prestation
@@ -116,6 +116,7 @@
       if (foyer) $$('fieldset', etapes)[foyer[0]].querySelectorAll('input')[foyer[1]].focus({ preventScroll: true });
       expose(vu); const i = D.i[n.id]; d.classList.toggle('mot', !!i.x); if (i.x) { cancelAnimationFrame(course); affiche = 0; prix.textContent = i.x; } else compte(i.p, i.d && i.k ? 2 : i.d);
       dur.textContent = i.x ? i.m : i.a ? L.appl(i.m) : i.m ? L.comptez(i.m) : L.selon;
+      qui.replaceChildren(...(i.q || []).map(t => Object.assign(document.createElement('span'), { textContent: t.replace(/Marie-Jo/g, 'Marie\u2060-\u2060Jo') }))); qui.hidden = !i.q;
       textes(i); ou.textContent = i.x ? i.n : i.f || (i.l ? '' : L.tel); ou.hidden = !ou.textContent;
       bt.firstChild.textContent = i.l ? L.res : L.app; bt.href = i.l ? pla + '?serviceId=' + i.l : 'tel:+33145228494';
       try { sessionStorage.setItem('choix3', JSON.stringify([D.c.indexOf(s), choix])); } catch {}
