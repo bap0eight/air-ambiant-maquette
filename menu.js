@@ -102,7 +102,7 @@
     const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const compte = (vers, avant) => { cancelAnimationFrame(course); const de = affiche, t0 = performance.now(); affiche = vers; const ecrit = v => { prix.replaceChildren(); if (avant) { const m = document.createElement('small'); m.textContent = avant === 2 ? L.forf : L.des; prix.append(m); } prix.append(L.prix(v)); }; if (calme || !de) return ecrit(vers); const pas = t => { const k = Math.min(1, (t - t0) / 260), e = 1 - (1 - k) ** 3; ecrit(Math.round(de + (vers - de) * e)); if (k < 1) course = requestAnimationFrame(pas); }; course = requestAnimationFrame(pas); setTimeout(() => { if (affiche === vers) { cancelAnimationFrame(course); ecrit(vers); } }, 380); };
     // Mots mis en avant, phrase, détails : tout vient de FICHE dans planity.mjs
-    const colle = t => t.replace(/(\d) %/g, '$1\u00a0%');
+    const colle = t => t.replace(/(\d) %/g, '$1\u00a0%').replace(/Marie-Jo/g, 'Marie\u2060-\u2060Jo');
     const gras = (e, t) => { e.replaceChildren(...colle(t).split('*').map((x, k) => k % 2 ? Object.assign(document.createElement('strong'), { textContent: x }) : x)); return e; }; // *mot* = en gras
     const textes = i => { const pl = $('.plus', b), c = $('.cles', b); c.textContent = i.c || ''; c.hidden = !i.c; gras($('.desc', b), i.e); $$('.desc.suivi', b).forEach(x => x.remove()); $('.desc', b).after(...(i.e2 || []).map(t => gras(Object.assign(document.createElement('p'), { className: 'desc suivi' }), t))); pl.hidden = !i.l2.length; $('div', pl).replaceChildren(...i.l2.map(t => Object.assign(document.createElement('p'), { textContent: colle(t) }))); };
     const dessine = foyer => {
@@ -110,7 +110,7 @@
       while (!n.id) {
         const f = document.createElement('fieldset'), l = document.createElement('legend'), z = document.createElement('div'), niv = k; l.textContent = n.q; f.append(l, z);
         choix[k] = Math.min(choix[k] || 0, n.o.length - 1);
-        n.o.forEach((o, i) => { const lb = document.createElement('label'), r = document.createElement('input'); r.type = 'radio'; r.name = 'etape' + niv; r.checked = i === choix[niv]; r.onchange = () => { choix[niv] = i; dessine([niv, i]); }; lb.append(r, o.t); z.append(lb); });
+        n.o.forEach((o, i) => { const lb = document.createElement('label'), r = document.createElement('input'); r.type = 'radio'; r.name = 'etape' + niv; r.checked = i === choix[niv]; r.onchange = () => { choix[niv] = i; dessine([niv, i]); }; lb.append(r, o.t.replace('Marie-Jo', 'Marie\u2060-\u2060Jo')); z.append(lb); });
         etapes.append(f); n = n.o[choix[k]]; if (n.ph) vu = n; k++;
       }
       if (foyer) $$('fieldset', etapes)[foyer[0]].querySelectorAll('input')[foyer[1]].focus({ preventScroll: true });
@@ -118,8 +118,8 @@
       dur.textContent = i.x ? i.m : i.a ? L.appl(i.m) : i.m ? L.comptez(i.m) : L.selon;
       qui.replaceChildren(...(i.q || []).map(t => Object.assign(document.createElement('span'), { textContent: t.replace(/Marie-Jo/g, 'Marie\u2060-\u2060Jo') }))); qui.hidden = !i.q;
       textes(i); ou.textContent = i.x ? i.n : i.f || (i.l ? '' : L.tel); ou.hidden = !ou.textContent;
-      bt.firstChild.textContent = i.l ? L.res : L.app; bt.href = i.l ? pla + '?serviceId=' + i.l : 'tel:+33145228494';
-      try { sessionStorage.setItem('choix3', JSON.stringify([D.c.indexOf(s), choix])); } catch {}
+      bt.firstChild.textContent = i.l ? L.res : L.app; bt.href = i.l ? pla + (i.l === 1 ? '' : '?serviceId=' + i.l) : 'tel:+33145228494';
+      try { sessionStorage.setItem(D.v || 'choix3', JSON.stringify([D.c.indexOf(s), choix])); } catch {}
     };
     const prend = (k, clic, avant) => {
       s = D.c[k]; ks = k; choix = memo[k] = avant || memo[k] || []; glaces.forEach((g, i) => { g.setAttribute('aria-checked', i === k); g.tabIndex = i === k ? 0 : -1; });
@@ -130,7 +130,7 @@
     glaces.forEach((g, k) => { g.onclick = () => prend(k, 1); g.onkeydown = e => { const p = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (p) { e.preventDefault(); const n = (k + p + glaces.length) % glaces.length; prend(n, 1); glaces[n].focus(); } }; });
     // Les photos sont prêtes avant qu'on arrive dessus
     new IntersectionObserver(([e], o) => { if (e.isIntersecting && boite.offsetWidth) { D.c.forEach(c => [c, ...(c.o || [])].forEach(x => x.ph && photo(x))); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(b);
-    let m; try { m = JSON.parse(sessionStorage.getItem('choix3')); } catch {} // au retour de Planity, le choix est encore là
+    let m; try { m = JSON.parse(sessionStorage.getItem(D.v || 'choix3')); } catch {} // au retour de Planity, le choix est encore là
     m && D.c[m[0]] ? prend(m[0], 0, m[1]) : prend(0);
     // Un lien du menu (index.html#brushing) ou d'une réponse (index.html#ta-tricho) ouvre l'outil déjà réglé
     const chemin = (n, id, c) => n.id ? (n.id === id ? c : null) : n.o.reduce((r, o, i) => r || chemin(o, id, [...c, i]), null);
