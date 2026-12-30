@@ -713,3 +713,7 @@ details.plus{border:0}.plus>summary{display:inline-flex;align-items:center;min-h
 .onglets{overflow-x:auto;scrollbar-width:none;white-space:nowrap}.onglets::-webkit-scrollbar{display:none}.onglets button::after{bottom:0}
 @media(min-width:64rem) and (max-width:79.99rem){.labo__t{max-width:23.5rem}.labo img{object-position:78% 100%;height:40rem}.labo p{font-size:1.0625rem}}
 @media(max-width:47.99rem){.onglets{gap:1rem;margin-top:1.75rem;justify-content:space-between}.onglets button{font-size:1.125rem;font-weight:400}}
+/* Contact : la vitrine du salon, collée au bandeau */
+.tete.vitrine{padding-block:0;align-items:stretch}.tete.vitrine .cadre{align-self:center}.tete.vitrine>img{display:block;width:28rem;height:24rem;object-fit:cover;object-position:var(--p)}
+@media(min-width:48rem) and (max-width:63.99rem){.tete.vitrine>img{width:22rem;height:19rem}}
+@media(max-width:47.99rem){.tete.vitrine{display:block;padding:0 0 1.6rem}.tete.vitrine>img{width:100%;height:auto;aspect-ratio:7/5}.tete.vitrine{display:flex;flex-direction:column}.tete.vitrine>img{order:-1}.tete.vitrine .cadre{align-self:stretch;padding-inline:1.25rem}}
