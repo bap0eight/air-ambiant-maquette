@@ -719,3 +719,7 @@ details.plus{border:0}.plus>summary{display:inline-flex;align-items:center;min-h
 .tete.vitrine{padding-block:0;align-items:stretch}.tete.vitrine .cadre{align-self:center}.tete.vitrine>img{display:block;width:28rem;height:24rem;object-fit:cover;object-position:var(--p)}
 @media(min-width:48rem) and (max-width:63.99rem){.tete.vitrine>img{width:22rem;height:19rem}}
 @media(max-width:47.99rem){.tete.vitrine{display:block;padding:0 0 1.6rem}.tete.vitrine>img{width:100%;height:auto;aspect-ratio:7/5}.tete.vitrine{display:flex;flex-direction:column}.tete.vitrine>img{order:-1}.tete.vitrine .cadre{align-self:stretch;padding-inline:1.25rem}}
+
+/* Réalisations : lignes toujours pleines (4 photos par famille) */
+.galerie.grille{display:grid!important;columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.5rem,2.4vw,2.25rem) clamp(1rem,1.6vw,1.5rem)}.galerie.grille li{margin:0}.galerie.grille li:nth-child(n) img{aspect-ratio:3/4}
+@media(max-width:63.99rem){.galerie.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .75rem}}
