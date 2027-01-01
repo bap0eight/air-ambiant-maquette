@@ -215,9 +215,11 @@
     // Offre du moment : assez de produits ET assez d'euros (offre.json). Un produit sans prix en ligne se vérifie au salon
     const f = (t, txt, o) => Object.assign(document.createElement(t), txt == null ? {} : { textContent: txt }, o), prix = v => LG === 'en' ? '€' + v.toFixed(2) : v.toFixed(2).replace('.', ',') + NB + '€', nb = () => Object.values(P).reduce((s, a) => s + a.q, 0);
     // Le nom écrit dans le panier : « MOMO, shampoing », « More Inside, spray au sel marin », « Recharge MOMO », « Coloration végétale, chêne foncé »
-    const fiche = b => { const li = b.closest('li'), fig = b.closest('figure'), id = b.dataset.id, t = $('h4', li).textContent, bas = s => s[0].toLowerCase() + s.slice(1), c = fig && $('figcaption', fig).textContent, n = /^rf-/.test(id) ? x.rec(c) : /^ks-/.test(id) ? x.colo + ', ' + bas(t) : /^kc-/.test(id) ? t + ' Marcapar' : fig ? (li.dataset.g || (/^oi-/.test(id) ? 'OI' : t)) + ', ' + bas(c) : t + ', ' + (/k-(m|remark|algues)/.test(id) ? x.ma : x.sh); return { n, c: $('.px span', b.parentNode).textContent, p: +b.dataset.p, i: $(fig ? 'img' : 'img.b', fig || li).getAttribute('src').replace(/^(\.\.)?\//, '') }; };
+    const fiche = (b, l = $('.fmt :checked', b.parentNode)?.parentNode) => { const li = b.closest('li'), fig = b.closest('figure'), id = b.dataset.id, t = $('h4', li).textContent, bas = s => s[0].toLowerCase() + s.slice(1), c = fig && $('figcaption', fig).textContent, n = /^rf-/.test(id) ? x.rec(c) : /^ks-/.test(id) ? x.colo + ', ' + bas(t) : /^kc-/.test(id) ? t + ' Marcapar' : fig ? (li.dataset.g || (/^oi-/.test(id) ? 'OI' : t)) + ', ' + bas(c) : t + ', ' + (/k-(m|remark|algues)/.test(id) ? x.ma : x.sh); return { n, c: $('span', l || $('.px', b.parentNode)).textContent, p: l ? +$('input', l).value : +b.dataset.p, i: $(fig ? 'img' : 'img.b', fig || li).getAttribute('src').replace(/^(\.\.)?\//, '') }; };
     delete P['k-masque']; // masque Équilibre : retiré de la vente
-    $$('.ajout').forEach(b => { if (P[b.dataset.id]) Object.assign(P[b.dataset.id], fiche(b)); });
+    // Deux formats sur la même fiche : le petit est une ligne à part dans le panier
+    const cle = b => b.dataset.id + ($('.fmt label:nth-child(2) :checked', b.parentNode) ? '-petit' : '');
+    $$('.ajout').forEach(b => { const [g, q] = $$('.fmt label', b.parentNode), id = b.dataset.id; if (P[id]) Object.assign(P[id], fiche(b, g)); if (q && P[id + '-petit']) Object.assign(P[id + '-petit'], fiche(b, q)); });
     const garde = () => { try { localStorage.setItem('panier', JSON.stringify(P)); } catch {} const n = nb(); $('b', sac).textContent = n || ''; sac.hidden = !n && !$('.ajout'); sac.setAttribute('aria-label', x.t + (n ? ' (' + n + ')' : '')); };
     let d;
     const jours = () => { const r = []; const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()).split('-'), z = Date.UTC(+p[0], p[1] - 1, +p[2]); for (let i = 1; r.length < 8 && i < 60; i++) { const j = new Date(z + i * 864e5); if (H[j.getUTCDay()] && !ferie(j) && !conge(j)) r.push(new Intl.DateTimeFormat(LG, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(j)); } return r; };
@@ -253,7 +255,7 @@
       d.replaceChildren(tete, corps); if (!d.open) d.showModal(); else d.scrollTop = pret ? 0 : d.scrollTop;
     };
     sac.onclick = () => montre();
-    $$('.ajout').forEach(b => { let tps; b.onclick = () => { if (b.classList.contains('mis')) return montre(); const id = b.dataset.id; P[id] = { ...fiche(b), q: (P[id] ? P[id].q : 0) + 1 }; garde(); b.classList.add('mis'); b.textContent = x.ajoute; clearTimeout(tps); tps = setTimeout(() => { b.classList.remove('mis'); b.textContent = x.aj; }, 5000); }; });
+    $$('.ajout').forEach(b => { let tps; b.onclick = () => { if (b.classList.contains('mis')) return montre(); const id = cle(b); P[id] = { ...fiche(b), q: (P[id] ? P[id].q : 0) + 1 }; garde(); b.classList.add('mis'); b.textContent = x.ajoute; clearTimeout(tps); tps = setTimeout(() => { b.classList.remove('mis'); b.textContent = x.aj; }, 5000); }; $$('.fmt input', b.parentNode).forEach(i => { i.onchange = () => { clearTimeout(tps); b.classList.remove('mis'); b.textContent = x.aj; }; }); });
     garde();
   }
 })();
